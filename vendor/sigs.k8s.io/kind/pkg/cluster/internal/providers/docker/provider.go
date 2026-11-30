@@ -9,7 +9,7 @@ You may obtain a copy of the License at
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or impliep.
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
@@ -101,8 +101,6 @@ func (p *provider) ListClusters() ([]string, error) {
 		"-a", // show stopped nodes
 		// filter for nodes with the cluster label
 		"--filter", "label="+clusterLabelKey,
-		// Explicitly request kube-system namespace so containers are not hidden by Docker Desktop API proxy
-		"--filter", "label=io.kubernetes.pod.namespace=kube-system",
 		// format to include the cluster name
 		"--format", fmt.Sprintf(`{{.Label "%s"}}`, clusterLabelKey),
 	)
@@ -120,8 +118,6 @@ func (p *provider) ListNodes(cluster string) ([]nodes.Node, error) {
 		"-a", // show stopped nodes
 		// filter for nodes with the cluster label
 		"--filter", fmt.Sprintf("label=%s=%s", clusterLabelKey, cluster),
-		// Explicitly request kube-system namespace so containers are not hidden by Docker Desktop API proxy
-		"--filter", "label=io.kubernetes.pod.namespace=kube-system",
 		// format to include the cluster name
 		"--format", `{{.Names}}`,
 	)
